@@ -1,0 +1,14 @@
+table,column,issue,action,rows_affected
+sku_master,sku_id,duplicate rows,keep first occurrence,5
+sku_master,category,mixed-case labels,title-case normalised,10
+sku_master,subcategory,missing values,filled 'Unknown',6
+sku_master,list_price,missing values,imputed unit_cost × 2.11 (median category margin),3
+calendar,promo_event,UNKNOWN label (feed dropout),set to null,2
+sales_daily,all,exact duplicate rows,dropped,200
+sales_daily,units_sold,missing values,filled 0,1151
+sales_daily,revenue,negative values,recalculated from units × price,576
+sales_daily,sku_id,SKU not in master,dropped orphan rows,0
+sales_daily,date,sales before SKU launch_date,dropped,0
+inventory_snapshots,lead_time_days,string 'N days' format,parsed to integer,708
+inventory_snapshots,on_hand_units,missing values,filled 0,472
+inventory_snapshots,on_hand_units,negative values,clipped to 0,5
